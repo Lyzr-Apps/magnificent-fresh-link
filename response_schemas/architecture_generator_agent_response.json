@@ -1,0 +1,155 @@
+{
+  "agent_name": "Architecture Generator Agent",
+  "agent_id": "6943f15f707dd1e4d8ed5ab0",
+  "agent_purpose": "analyzer",
+  "description": "Designs optimal agent architecture including agent specifications, KB strategy, tool integration mapping, and resource requirements",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "analysis": "string",
+      "findings": [
+        {
+          "title": "string",
+          "description": "string",
+          "severity": "string (low|medium|high)"
+        }
+      ],
+      "score": "number (optional, 0-100)",
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "analysis": "Comprehensive analysis of the provided data",
+      "findings": [
+        {
+          "title": "Key Finding 1",
+          "description": "Important observation",
+          "severity": "high"
+        }
+      ],
+      "score": 85,
+      "recommendations": [
+        "Consider optimizing X",
+        "Review Y for improvements"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Architecture Generator Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architecture_overview": {
+        "pattern": "manager_with_subagents",
+        "total_agents": 3,
+        "orchestration_strategy": "sequential",
+        "reasoning": "A manager agent orchestrates workflow and acts as a single point of entry. Specialized sub-agents handle documentation retrieval, notifications, and escalations. This modular approach supports scalability, error handling, and separation of concerns for medium complexity."
+      },
+      "agent_specifications": [
+        {
+          "name": "EntryPoint Manager",
+          "role": "Orchestrator",
+          "responsibility": "Receives all incoming queries, determines intent, routes tasks to the appropriate sub-agent, and aggregates results.",
+          "inputs": [
+            "user_query"
+          ],
+          "outputs": [
+            "final_response"
+          ],
+          "dependencies": [
+            "Documentation Retrieval Agent",
+            "Notification Agent",
+            "Escalation Agent"
+          ],
+          "execution_order": 1
+        },
+        {
+          "name": "Documentation Retrieval Agent",
+          "role": "KB Search Specialist",
+          "responsibility": "Performs semantic search on the documentation knowledge base and returns relevant results.",
+          "inputs": [
+            "query_from_manager"
+          ],
+          "outputs": [
+            "documentation_snippet"
+          ],
+          "dependencies": [],
+          "execution_order": 2
+        },
+        {
+          "name": "Notification Agent",
+          "role": "Communications Handler",
+          "responsibility": "Sends notifications via Slack and escalates issues via email as needed. Handles notification routing logic.",
+          "inputs": [
+            "notification_command",
+            "escalation_details"
+          ],
+          "outputs": [
+            "slack_notification_status",
+            "email_escalation_status"
+          ],
+          "dependencies": [],
+          "execution_order": 3
+        }
+      ],
+      "knowledge_base_strategy": {
+        "total_kbs": 1,
+        "allocations": [
+          {
+            "kb_name": "DocumentationKB",
+            "assigned_agents": [
+              "Documentation Retrieval Agent"
+            ],
+            "indexing_method": "vector",
+            "retrieval_type": "semantic",
+            "estimated_retrievals_per_month": 10000
+          }
+        ]
+      },
+      "tool_integration_map": {
+        "total_tools": 2,
+        "assignments": [
+          {
+            "tool_name": "Slack",
+            "assigned_agents": [
+              "Notification Agent"
+            ],
+            "integration_type": "api",
+            "fallback_strategy": "Retry once on failure, then log for manual intervention."
+          },
+          {
+            "tool_name": "Email",
+            "assigned_agents": [
+              "Notification Agent"
+            ],
+            "integration_type": "api",
+            "fallback_strategy": "Retry twice; escalate unsent emails to support log."
+          }
+        ]
+      },
+      "resource_requirements": {
+        "context_window_per_agent": "8k",
+        "memory_strategy": "stateful_session",
+        "estimated_monthly_api_calls": 12000,
+        "estimated_monthly_tokens": 140000
+      },
+      "design_rationale": "This structure offers a clean separation of concerns and ensures all queries funnel through a manager agent, fulfilling the 'single point of entry' requirement. Using sub-agents allows specialization: one optimized for semantic knowledge base retrieval, the other for handling external tool integrations and escalating as required. Scalability is achieved by task delegation, and fallback mechanisms ensure reliability for notifications and escalations. Resource estimates provide margin for notification/escalation overhead on top of the expected knowledge base query volume."
+    },
+    "metadata": {
+      "agent_name": "Architecture Generator Agent",
+      "timestamp": "2024-06-10T11:41:07Z"
+    }
+  },
+  "test_timestamp": "2025-12-18T12:21:57.199794",
+  "test_passed": true
+}

@@ -1,0 +1,53 @@
+{
+  "agent_name": "Problem Analyzer Agent",
+  "agent_id": "6943f153a9f4cbcbc619e5e7",
+  "test_message": "I need to build a customer support chatbot that answers questions from our documentation knowledge base and can send Slack notifications. We expect about 10,000 queries per month.",
+  "expected_purpose": "parser",
+  "timestamp": "2025-12-18T12:21:41.206652",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "agents_needed": {
+        "type": "single",
+        "count": 1,
+        "hierarchy": "A single agent handles user queries, retrieves answers from documentation KB, and sends Slack notifications.",
+        "reasoning": "A straightforward workflow: question answering and basic Slack integration do not require orchestrating multiple agents."
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "items": [
+          {
+            "name": "Documentation KB",
+            "purpose": "Provide answers to customer support queries by referencing documentation.",
+            "retrieval_frequency": "high"
+          }
+        ]
+      },
+      "tools_integrations": {
+        "count": 1,
+        "items": [
+          {
+            "name": "Slack",
+            "category": "communication",
+            "frequency": "medium"
+          }
+        ]
+      },
+      "complexity_level": "simple",
+      "special_features": [],
+      "query_volume_estimate": "high",
+      "key_requirements": [
+        "Integration with documentation knowledge base",
+        "Slack notifications",
+        "Support for high query volume"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Problem Analyzer Agent",
+      "timestamp": "2024-06-12T19:27:06Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"agents_needed\": {\n      \"type\": \"single\",\n      \"count\": 1,\n      \"hierarchy\": \"A single agent handles user queries, retrieves answers from documentation KB, and sends Slack notifications.\",\n      \"reasoning\": \"A straightforward workflow: question answering and basic Slack integration do not require orchestrating multiple agents.\"\n    },\n    \"knowledge_bases\": {\n      \"count\": 1,\n      \"items\": [\n        {\n          \"name\": \"Documentation KB\",\n          \"purpose\": \"Provide answers to customer support queries by referencing documentation.\",\n          \"retrieval_frequency\": \"high\"\n        }\n      ]\n    },\n    \"tools_integrations\": {\n      \"count\": 1,\n      \"items\": [\n        {\n          \"name\": \"Slack\",\n          \"category\": \"communication\",\n          \"frequency\": \"medium\"\n        }\n      ]\n    },\n    \"complexity_level\": \"simple\",\n    \"special_features\": [],\n    \"query_volume_estimate\": \"high\",\n    \"key_requirements\": [\n      \"Integration with documentation knowledge base\",\n      \"Slack notifications\",\n      \"Support for high query volume\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Problem Analyzer Agent\",\n    \"timestamp\": \"2024-06-12T19:27:06Z\"\n  }\n}"
+}

@@ -1,0 +1,123 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6943f16d707dd1e4d8ed5ab4",
+  "test_message": "Calculate costs for: 1 single agent ($0.05), 1 knowledge base creation ($1.00), 10,000 monthly queries with 50 retrievals per query (500 total queries * 50 retrievals = 25,000 retrievals), using GPT-5 Mini model (input: $0.30, output: $1.20 per 1M tokens), estimated 500 input tokens per query and 200 output tokens per query",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-18T12:22:08.802938",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "pricing_summary": {
+        "total_first_month_cost": 1281.05,
+        "total_monthly_recurring": 1280.0,
+        "annual_cost": 15361.05,
+        "break_even_with_queries": 10000
+      },
+      "cost_breakdown": {
+        "one_time_costs": {
+          "agent_creation": {
+            "single_agents": {
+              "count": 1,
+              "cost": 0.05
+            },
+            "manager_agents": {
+              "count": 0,
+              "cost": 0
+            },
+            "sub_agents": {
+              "count": 0,
+              "cost": 0
+            },
+            "total": 0.05
+          },
+          "kb_creation": {
+            "count": 1,
+            "cost_per_kb": 1.0,
+            "total": 1.0
+          },
+          "one_time_total": 1.05
+        },
+        "monthly_recurring": {
+          "kb_retrievals": {
+            "estimated_retrievals": 25000,
+            "cost_per_thousand": 50.0,
+            "total": 1250.0
+          },
+          "token_consumption": [
+            {
+              "model": "GPT-5 Mini",
+              "monthly_queries": 10000,
+              "avg_input_tokens": 500,
+              "avg_output_tokens": 200,
+              "monthly_input_tokens_millions": 5.0,
+              "monthly_output_tokens_millions": 2.0,
+              "input_cost": 1.5,
+              "output_cost": 2.4,
+              "total_cost": 3.9
+            }
+          ],
+          "monthly_total": 1253.9
+        }
+      },
+      "financial_projections": {
+        "first_month": 1281.05,
+        "months_2_to_12": {
+          "monthly_average": 1253.9,
+          "total": 13792.9
+        },
+        "annual_first_year": 15361.05,
+        "annual_steady_state": 15046.8
+      },
+      "cost_optimization_recommendations": [
+        {
+          "recommendation": "Reduce KB retrievals per query if possible.",
+          "potential_savings": 500.0
+        },
+        {
+          "recommendation": "Batch or cache frequent retrievals to lower unique KB retrieval counts.",
+          "potential_savings": 250.0
+        }
+      ],
+      "detailed_line_items": [
+        {
+          "description": "Single Agent Creation",
+          "quantity": 1,
+          "unit_cost": 0.05,
+          "total": 0.05
+        },
+        {
+          "description": "Knowledge Base Creation",
+          "quantity": 1,
+          "unit_cost": 1.0,
+          "total": 1.0
+        },
+        {
+          "description": "Knowledge Base Retrievals (25,000)",
+          "quantity": 25,
+          "unit_cost": 50.0,
+          "total": 1250.0
+        },
+        {
+          "description": "GPT-5 Mini Input Tokens (5M)",
+          "quantity": 5,
+          "unit_cost": 0.3,
+          "total": 1.5
+        },
+        {
+          "description": "GPT-5 Mini Output Tokens (2M)",
+          "quantity": 2,
+          "unit_cost": 1.2,
+          "total": 2.4
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-12T15:30:00Z",
+      "pricing_version": "Lyzr Standard Pricing v1.0"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"pricing_summary\": {\n      \"total_first_month_cost\": 1281.05,\n      \"total_monthly_recurring\": 1280.00,\n      \"annual_cost\": 15361.05,\n      \"break_even_with_queries\": 10000\n    },\n    \"cost_breakdown\": {\n      \"one_time_costs\": {\n        \"agent_creation\": {\n          \"single_agents\": {\"count\": 1, \"cost\": 0.05},\n          \"manager_agents\": {\"count\": 0, \"cost\": 0},\n          \"sub_agents\": {\"count\": 0, \"cost\": 0},\n          \"total\": 0.05\n        },\n        \"kb_creation\": {\n          \"count\": 1,\n          \"cost_per_kb\": 1.00,\n          \"total\": 1.00\n        },\n        \"one_time_total\": 1.05\n      },\n      \"monthly_recurring\": {\n        \"kb_retrievals\": {\n          \"estimated_retrievals\": 25000,\n          \"cost_per_thousand\": 50.00,\n          \"total\": 1250.00\n        },\n        \"token_consumption\": [\n          {\n            \"model\": \"GPT-5 Mini\",\n            \"monthly_queries\": 10000,\n            \"avg_input_tokens\": 500,\n            \"avg_output_tokens\": 200,\n            \"monthly_input_tokens_millions\": 5.0,\n            \"monthly_output_tokens_millions\": 2.0,\n            \"input_cost\": 1.50,\n            \"output_cost\": 2.40,\n            \"total_cost\": 3.90\n          }\n        ],\n        \"monthly_total\": 1253.90\n      }\n    },\n    \"financial_projections\": {\n      \"first_month\": 1281.05,\n      \"months_2_to_12\": {\"monthly_average\": 1253.90, \"total\": 13792.90},\n      \"annual_first_year\": 15361.05,\n      \"annual_steady_state\": 15046.80\n    },\n    \"cost_optimization_recommendations\": [\n      {\"recommendation\": \"Reduce KB retrievals per query if possible.\", \"potential_savings\": 500.00},\n      {\"recommendation\": \"Batch or cache frequent retrievals to lower unique KB retrieval counts.\", \"potential_savings\": 250.00}\n    ],\n    \"detailed_line_items\": [\n      {\"description\": \"Single Agent Creation\", \"quantity\": 1, \"unit_cost\": 0.05, \"total\": 0.05},\n      {\"description\": \"Knowledge Base Creation\", \"quantity\": 1, \"unit_cost\": 1.00, \"total\": 1.00},\n      {\"description\": \"Knowledge Base Retrievals (25,000)\", \"quantity\": 25, \"unit_cost\": 50.00, \"total\": 1250.00},\n      {\"description\": \"GPT-5 Mini Input Tokens (5M)\", \"quantity\": 5, \"unit_cost\": 0.30, \"total\": 1.50},\n      {\"description\": \"GPT-5 Mini Output Tokens (2M)\", \"quantity\": 2, \"unit_cost\": 1.20, \"total\": 2.40}\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Cost Calculator Agent\",\n    \"timestamp\": \"2024-06-12T15:30:00Z\",\n    \"pricing_version\": \"Lyzr Standard Pricing v1.0\"\n  }\n}"
+}

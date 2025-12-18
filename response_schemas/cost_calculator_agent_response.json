@@ -1,0 +1,163 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6943f16d707dd1e4d8ed5ab4",
+  "agent_purpose": "calculator",
+  "description": "Calculates total credit costs including agent creation, knowledge base usage, and token consumption based on Lyzr pricing model",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "total_value": "number",
+      "breakdown": [
+        {
+          "category": "string",
+          "amount": "number",
+          "description": "string"
+        }
+      ],
+      "summary": "string",
+      "currency": "string (optional)"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "total_value": 150.0,
+      "breakdown": [
+        {
+          "category": "Base Cost",
+          "amount": 100,
+          "description": "Primary calculation"
+        },
+        {
+          "category": "Additional",
+          "amount": 50,
+          "description": "Extra charges"
+        }
+      ],
+      "summary": "Total calculated based on input parameters"
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "pricing_summary": {
+        "total_first_month_cost": 1281.05,
+        "total_monthly_recurring": 1280.0,
+        "annual_cost": 15361.05,
+        "break_even_with_queries": 10000
+      },
+      "cost_breakdown": {
+        "one_time_costs": {
+          "agent_creation": {
+            "single_agents": {
+              "count": 1,
+              "cost": 0.05
+            },
+            "manager_agents": {
+              "count": 0,
+              "cost": 0
+            },
+            "sub_agents": {
+              "count": 0,
+              "cost": 0
+            },
+            "total": 0.05
+          },
+          "kb_creation": {
+            "count": 1,
+            "cost_per_kb": 1.0,
+            "total": 1.0
+          },
+          "one_time_total": 1.05
+        },
+        "monthly_recurring": {
+          "kb_retrievals": {
+            "estimated_retrievals": 25000,
+            "cost_per_thousand": 50.0,
+            "total": 1250.0
+          },
+          "token_consumption": [
+            {
+              "model": "GPT-5 Mini",
+              "monthly_queries": 10000,
+              "avg_input_tokens": 500,
+              "avg_output_tokens": 200,
+              "monthly_input_tokens_millions": 5.0,
+              "monthly_output_tokens_millions": 2.0,
+              "input_cost": 1.5,
+              "output_cost": 2.4,
+              "total_cost": 3.9
+            }
+          ],
+          "monthly_total": 1253.9
+        }
+      },
+      "financial_projections": {
+        "first_month": 1281.05,
+        "months_2_to_12": {
+          "monthly_average": 1253.9,
+          "total": 13792.9
+        },
+        "annual_first_year": 15361.05,
+        "annual_steady_state": 15046.8
+      },
+      "cost_optimization_recommendations": [
+        {
+          "recommendation": "Reduce KB retrievals per query if possible.",
+          "potential_savings": 500.0
+        },
+        {
+          "recommendation": "Batch or cache frequent retrievals to lower unique KB retrieval counts.",
+          "potential_savings": 250.0
+        }
+      ],
+      "detailed_line_items": [
+        {
+          "description": "Single Agent Creation",
+          "quantity": 1,
+          "unit_cost": 0.05,
+          "total": 0.05
+        },
+        {
+          "description": "Knowledge Base Creation",
+          "quantity": 1,
+          "unit_cost": 1.0,
+          "total": 1.0
+        },
+        {
+          "description": "Knowledge Base Retrievals (25,000)",
+          "quantity": 25,
+          "unit_cost": 50.0,
+          "total": 1250.0
+        },
+        {
+          "description": "GPT-5 Mini Input Tokens (5M)",
+          "quantity": 5,
+          "unit_cost": 0.3,
+          "total": 1.5
+        },
+        {
+          "description": "GPT-5 Mini Output Tokens (2M)",
+          "quantity": 2,
+          "unit_cost": 1.2,
+          "total": 2.4
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-12T15:30:00Z",
+      "pricing_version": "Lyzr Standard Pricing v1.0"
+    }
+  },
+  "test_timestamp": "2025-12-18T12:22:08.803864",
+  "test_passed": true
+}

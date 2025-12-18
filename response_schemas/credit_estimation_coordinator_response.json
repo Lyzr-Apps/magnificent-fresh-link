@@ -1,0 +1,228 @@
+{
+  "agent_name": "Credit Estimation Coordinator",
+  "agent_id": "6943f1784f5531c6f3c7407d",
+  "agent_purpose": "manager",
+  "description": "Orchestrates the complete credit estimation workflow aggregating problem analysis, architecture design, and cost calculations into a comprehensive report",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "final_output": "object (aggregated result from sub-agents)",
+      "sub_agent_results": [
+        {
+          "agent_name": "string",
+          "status": "string",
+          "output": "object"
+        }
+      ],
+      "summary": "string",
+      "workflow_completed": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)",
+      "sub_agents_used": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "final_output": {
+        "aggregated": "data from all sub-agents"
+      },
+      "sub_agent_results": [
+        {
+          "agent_name": "Sub-Agent 1",
+          "status": "success",
+          "output": {
+            "data": "result"
+          }
+        }
+      ],
+      "summary": "All sub-agents completed successfully",
+      "workflow_completed": true
+    },
+    "metadata": {
+      "agent_name": "Credit Estimation Coordinator",
+      "timestamp": "2025-01-15T10:30:00Z",
+      "sub_agents_used": [
+        "Sub-Agent 1"
+      ]
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "executive_summary": "This report provides a comprehensive credit estimate and architectural plan for your customer support chatbot leveraging GPT-5 Mini, responding to approximately 10,000 queries a month from your documentation knowledge base and integrating with Slack for notifications. The proposed solution ensures efficiency with a single intelligent agent and highlights both setup and recurring costs, including cost optimization suggestions.",
+      "requirements_analysis": {
+        "agents_needed": {
+          "type": "single",
+          "count": 1,
+          "hierarchy": "One chatbot agent handles customer queries and notification tasks.",
+          "reasoning": "All tasks are related to answering questions and sending notifications, manageable by a single agent without orchestration."
+        },
+        "knowledge_bases": {
+          "count": 1,
+          "items": [
+            {
+              "name": "Documentation Knowledge Base",
+              "purpose": "Store and retrieve answers for customer support queries from product documentation.",
+              "retrieval_frequency": "high"
+            }
+          ]
+        },
+        "tools_integrations": {
+          "count": 1,
+          "items": [
+            {
+              "name": "Slack",
+              "category": "communication",
+              "frequency": "medium"
+            }
+          ]
+        },
+        "complexity_level": "simple",
+        "special_features": []
+      },
+      "proposed_architecture": {
+        "pattern": "single_agent",
+        "total_agents": 1,
+        "agent_specifications": [
+          {
+            "name": "DocChatBot",
+            "role": "Conversational Chatbot",
+            "responsibility": "Engage with users, answer queries using documentation KB, and deliver relevant notifications to Slack.",
+            "inputs": [
+              "user_query"
+            ],
+            "outputs": [
+              "chat_response",
+              "slack_notification"
+            ],
+            "dependencies": [],
+            "execution_order": 1
+          }
+        ],
+        "knowledge_base_strategy": {
+          "total_kbs": 1,
+          "allocations": [
+            {
+              "kb_name": "DocumentationKB",
+              "assigned_agents": [
+                "DocChatBot"
+              ],
+              "indexing_method": "vector",
+              "retrieval_type": "semantic",
+              "estimated_retrievals_per_month": 10000
+            }
+          ]
+        },
+        "tool_integration_map": {
+          "total_tools": 1,
+          "assignments": [
+            {
+              "tool_name": "Slack API",
+              "assigned_agents": [
+                "DocChatBot"
+              ],
+              "integration_type": "api",
+              "fallback_strategy": "Queue notification for retry if Slack API fails, alert admin after three consecutive failures"
+            }
+          ]
+        },
+        "resource_requirements": {
+          "context_window_per_agent": "8k",
+          "memory_strategy": "stateful_session",
+          "estimated_monthly_api_calls": 10000,
+          "estimated_monthly_tokens": 3000000
+        }
+      },
+      "cost_estimation": {
+        "pricing_summary": {
+          "total_first_month_cost": 212.05,
+          "total_monthly_recurring": 210.0,
+          "annual_cost": 2402.05,
+          "break_even_with_queries": 10
+        },
+        "cost_breakdown": {
+          "one_time_costs": {
+            "agent_creation": {
+              "single_agents": {
+                "count": 1,
+                "cost": 0.05
+              },
+              "manager_agents": {
+                "count": 0,
+                "cost": 0
+              },
+              "sub_agents": {
+                "count": 0,
+                "cost": 0
+              },
+              "total": 0.05
+            },
+            "kb_creation": {
+              "count": 1,
+              "cost_per_kb": 1.0,
+              "total": 1.0
+            },
+            "one_time_total": 1.05
+          },
+          "monthly_recurring": {
+            "kb_retrievals": {
+              "estimated_retrievals": 10000,
+              "cost_per_thousand": 50.0,
+              "total": 500.0
+            },
+            "token_consumption": [
+              {
+                "model": "GPT-5 Mini",
+                "monthly_queries": 10000,
+                "avg_input_tokens": 400,
+                "avg_output_tokens": 100,
+                "monthly_input_tokens_millions": 4.0,
+                "monthly_output_tokens_millions": 1.0,
+                "input_cost": 1.2,
+                "output_cost": 1.2,
+                "total_cost": 2.4
+              }
+            ],
+            "monthly_total": 502.4
+          }
+        },
+        "financial_projections": {
+          "first_month": 503.45,
+          "months_2_to_12": {
+            "monthly_average": 502.4,
+            "total": 5526.4
+          },
+          "annual_first_year": 6029.85,
+          "annual_steady_state": 6028.8
+        },
+        "cost_optimization_recommendations": [
+          "Reduce KB retrievals if similar queries can be cached to lower KB retrieval costs.",
+          "Consider batching queries where possible to optimize token and retrieval usage."
+        ]
+      },
+      "key_recommendations": [
+        "Adopt caching strategies to lower repeated KB retrievals and total costs.",
+        "Monitor agent query distribution to ensure cost projections remain accurate and explore volume discounts."
+      ],
+      "next_steps": [
+        "Confirm documentation KB format and required access/security protocols.",
+        "Initiate build-out of DocChatBot agent and configure Slack API.",
+        "Set up semantic vector indexing of documentation KB.",
+        "Establish monitoring for Slack notifications and retry/alert strategy."
+      ],
+      "estimation_confidence": "high"
+    },
+    "metadata": {
+      "agent_name": "Credit Estimation Coordinator",
+      "timestamp": "2024-06-10T17:30:00Z",
+      "estimation_id": "est-csbot-001"
+    }
+  },
+  "test_timestamp": "2025-12-18T12:21:37.087000",
+  "test_passed": true
+}

@@ -1,0 +1,94 @@
+{
+  "agent_name": "Problem Analyzer Agent",
+  "agent_id": "6943f153a9f4cbcbc619e5e7",
+  "agent_purpose": "analyzer",
+  "description": "Extracts requirements from problem statements including agent count, knowledge bases, tools, integrations, and complexity assessment",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "analysis": "string",
+      "findings": [
+        {
+          "title": "string",
+          "description": "string",
+          "severity": "string (low|medium|high)"
+        }
+      ],
+      "score": "number (optional, 0-100)",
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "analysis": "Comprehensive analysis of the provided data",
+      "findings": [
+        {
+          "title": "Key Finding 1",
+          "description": "Important observation",
+          "severity": "high"
+        }
+      ],
+      "score": 85,
+      "recommendations": [
+        "Consider optimizing X",
+        "Review Y for improvements"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Problem Analyzer Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "agents_needed": {
+        "type": "single",
+        "count": 1,
+        "hierarchy": "A single agent handles user queries, retrieves answers from documentation KB, and sends Slack notifications.",
+        "reasoning": "A straightforward workflow: question answering and basic Slack integration do not require orchestrating multiple agents."
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "items": [
+          {
+            "name": "Documentation KB",
+            "purpose": "Provide answers to customer support queries by referencing documentation.",
+            "retrieval_frequency": "high"
+          }
+        ]
+      },
+      "tools_integrations": {
+        "count": 1,
+        "items": [
+          {
+            "name": "Slack",
+            "category": "communication",
+            "frequency": "medium"
+          }
+        ]
+      },
+      "complexity_level": "simple",
+      "special_features": [],
+      "query_volume_estimate": "high",
+      "key_requirements": [
+        "Integration with documentation knowledge base",
+        "Slack notifications",
+        "Support for high query volume"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Problem Analyzer Agent",
+      "timestamp": "2024-06-12T19:27:06Z"
+    }
+  },
+  "test_timestamp": "2025-12-18T12:21:41.207785",
+  "test_passed": true
+}

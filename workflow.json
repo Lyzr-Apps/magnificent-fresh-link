@@ -1,0 +1,150 @@
+{
+  "workflow_name": "Lyzr Credit Calculator Application",
+  "created_at": "2025-12-18",
+  "pattern": "Manager-Subagent",
+  "description": "Complete agentic application for credit estimation and cost calculation for Lyzr AI solutions",
+  "agents": [
+    {
+      "id": "6943f1784f5531c6f3c7407d",
+      "name": "Credit Estimation Coordinator",
+      "type": "Manager",
+      "role": "Workflow Orchestrator",
+      "status": "active",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "description": "Orchestrates the problem analysis, architecture design, and cost calculation workflow, aggregates results into comprehensive estimation report",
+      "position": {
+        "x": 600,
+        "y": 100
+      },
+      "managed_agents": [
+        "6943f153a9f4cbcbc619e5e7",
+        "6943f15f707dd1e4d8ed5ab0",
+        "6943f16d707dd1e4d8ed5ab4"
+      ]
+    },
+    {
+      "id": "6943f153a9f4cbcbc619e5e7",
+      "name": "Problem Analyzer Agent",
+      "type": "Sub-Agent",
+      "role": "Requirements Extractor",
+      "status": "active",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "description": "Analyzes user's problem statement to extract requirements: number of agents needed, knowledge bases, tools, integrations, expected query volume, and complexity level",
+      "position": {
+        "x": 200,
+        "y": 300
+      },
+      "execution_order": 1
+    },
+    {
+      "id": "6943f15f707dd1e4d8ed5ab0",
+      "name": "Architecture Generator Agent",
+      "type": "Sub-Agent",
+      "role": "Architecture Designer",
+      "status": "active",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "description": "Designs optimal agent architecture based on analyzed requirements, specifying agent types (single/manager/sub-agents), tools, KBs, RAI needs, and memory requirements",
+      "position": {
+        "x": 600,
+        "y": 300
+      },
+      "execution_order": 2
+    },
+    {
+      "id": "6943f16d707dd1e4d8ed5ab4",
+      "name": "Cost Calculator Agent",
+      "type": "Sub-Agent",
+      "role": "Pricing Specialist",
+      "status": "active",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1,
+      "description": "Applies Lyzr pricing model to the designed architecture, calculating creation costs, per-retrieval costs, and token consumption estimates with model-specific pricing",
+      "position": {
+        "x": 1000,
+        "y": 300
+      },
+      "execution_order": 3
+    }
+  ],
+  "workflow_edges": [
+    {
+      "source": "6943f1784f5531c6f3c7407d",
+      "target": "6943f153a9f4cbcbc619e5e7",
+      "label": "Invoke",
+      "order": 1
+    },
+    {
+      "source": "6943f153a9f4cbcbc619e5e7",
+      "target": "6943f15f707dd1e4d8ed5ab0",
+      "label": "Pass results",
+      "order": 2
+    },
+    {
+      "source": "6943f15f707dd1e4d8ed5ab0",
+      "target": "6943f16d707dd1e4d8ed5ab4",
+      "label": "Pass design",
+      "order": 3
+    },
+    {
+      "source": "6943f16d707dd1e4d8ed5ab4",
+      "target": "6943f1784f5531c6f3c7407d",
+      "label": "Return costs",
+      "order": 4
+    }
+  ],
+  "pricing_model": {
+    "agent_creation": {
+      "single_agent": 0.05,
+      "manager_agent": 0.10,
+      "sub_agent": 0.05
+    },
+    "knowledge_bases": {
+      "creation": 1.00,
+      "per_1k_retrievals": 50.00
+    },
+    "token_pricing": {
+      "gpt_4_1": {
+        "input": 3.00,
+        "output": 6.00
+      },
+      "gpt_5": {
+        "input": 15.00,
+        "output": 60.00
+      },
+      "gpt_5_mini": {
+        "input": 0.30,
+        "output": 1.20
+      },
+      "gpt_5_nano": {
+        "input": 0.06,
+        "output": 0.24
+      }
+    }
+  },
+  "trigger_point": "Calculate Credits button on Calculator Screen",
+  "response_schemas": {
+    "Problem Analyzer Agent": "/app/project/response_schemas/problem_analyzer_agent_response.json",
+    "Architecture Generator Agent": "/app/project/response_schemas/architecture_generator_agent_response.json",
+    "Cost Calculator Agent": "/app/project/response_schemas/cost_calculator_agent_response.json",
+    "Credit Estimation Coordinator": "/app/project/response_schemas/credit_estimation_coordinator_response.json"
+  },
+  "notes": [
+    "All agents use OpenAI provider with gpt-4.1 model",
+    "Temperature settings optimized for task-specific accuracy",
+    "Manager agent coordinates sequential execution of three sub-agents",
+    "No external tool integrations required",
+    "All agents output structured JSON responses",
+    "Pricing model embedded in Cost Calculator Agent instructions"
+  ]
+}
